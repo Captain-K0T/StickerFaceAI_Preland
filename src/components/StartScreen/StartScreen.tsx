@@ -1,11 +1,21 @@
-import { useNavigate } from 'react-router-dom';
 import './StartScreen.css';
 import userPhoto from '../../assets/1-1.png';
 import stickerPhoto from '../../assets/1-2.png';
+import { event as trackFacebookEvent } from '../../analytics/facebookPixel';
+import { hit as trackYandexHit } from '../../analytics/yandexMetrika'; // <-- Добавляем импорт для Яндекса
 
 const StartScreen = () => {
-  const navigate = useNavigate();
+  const handleRedirect = () => {
+    // Отправляем событие в Facebook Pixel
+    trackFacebookEvent('Subscription');
+    
+    // Отправляем просмотр страницы в Яндекс.Метрику (можно использовать как событие)
+    trackYandexHit('/subscription_click');
 
+    // Перенаправляем пользователя в Telegram
+    window.location.href = 'https://t.me/stickerface_ai_bot?startapp';
+  };
+  
   return (
     <div className="start-screen-container">
       <div className="images-container">
@@ -18,7 +28,7 @@ const StartScreen = () => {
       <p className="description">
         Upload one photo — get 20+ unique stickers in Anime, Ghibli, or GTA style.
       </p>
-      <button className="cta-button" onClick={() => navigate('/features')}>
+      <button className="cta-button" onClick={handleRedirect}>
         Create your sticker pack →
       </button>
     </div>
